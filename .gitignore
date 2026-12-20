@@ -1,0 +1,18 @@
+# Avoid accidentally staging private research artifacts or credential files.
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.bundle
+*.tgz
+*.tar
+*.tar.gz
+*.zip
+*.pdf
+*.jsonl
+FOCUS-backup.git/
+FOCUS-Research-Artifacts/
+github-evidence/
+__pycache__/
+.venv/

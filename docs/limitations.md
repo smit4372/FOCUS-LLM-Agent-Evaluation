@@ -1,0 +1,11 @@
+# Limitations and negative findings
+
+1. **No statistically superior clustering policy demonstrated.** The selected rule-based clusters did not significantly beat Normal or Fail-only after multiple-comparison adjustment. Contrastive was weakest in both main runs.
+2. **Limited repetition.** Two evolution runs per arm, one benchmark, one frozen target/optimizer pair and one seed configuration do not establish broad generalization. Outcomes for identical instructions and same-arm repetitions varied substantially.
+3. **Feedback subset size confounds interpretation.** Normal and Fail-only show more trajectories than Cluster and Contrastive. Cluster size and composition were not separately randomized, so weaker performance cannot be causally attributed to fewer records, grouping quality, or rotation.
+4. **Rule-based keys are imperfect.** An exception type may identify a shared symptom, not a single root cause. Broad value-mismatch keys can join unrelated issues. Instruction-word similarity may pair successes that do not demonstrate remedies for the failures.
+5. **Preliminary failure diagnoses are exploratory.** Forty-five failed training tasks were categorized with AI assistance using generated code, execution traces and verifier responses. The report records 37 high-confidence and 8 medium-confidence labels; these are annotation confidence judgments, not validated ground truth. The labels came from a preliminary execution setup, a task may have multiple defects, and no independent annotation-agreement evaluation was established. They should not be used as a definitive clustering-quality benchmark.
+6. **Task-bootstrap intervals have limited scope.** They describe task sampling conditional on an observed skill and execution, not run-to-run variability. Nonsignificance is not evidence of equivalence.
+7. **Restricted reproducibility.** This portfolio documents the research design and aggregate findings. It does not distribute the private team code, dataset or raw outputs; independent reproduction needs authorized source/data access, computation, model endpoints and the exact environment.
+
+Future work: compare rule-based vs embedding-based grouping, evaluate larger or merged clusters while controlling feedback volume, pair successes by failure mechanism rather than wording alone, and increase repetitions across benchmarks and model pairs.
